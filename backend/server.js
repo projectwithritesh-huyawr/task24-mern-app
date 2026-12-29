@@ -4,6 +4,7 @@ const express = require("express");
 const cors = require("cors");
 const multer = require("multer");
 const connectDB = require("./config/db");
+const authRoutes = require("./routes/authRoutes");
 const taskRoutes = require("./routes/taskRoutes");
 
 const app = express();
@@ -36,6 +37,7 @@ app.get("/", (_req, res) => {
   res.send("Task 24: backend server is running successfully");
 });
 
+app.use("/api/auth", authRoutes);
 app.use("/api/tasks", taskRoutes);
 
 app.use((err, _req, res, _next) => {
