@@ -16,7 +16,7 @@ app.use(express.json());
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
 app.get("/", (_req, res) => {
-  res.send("Task 23: Mini MERN API is running");
+  res.send("Task 24: backend server is running successfully");
 });
 
 app.use("/api/tasks", taskRoutes);
